@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Activity, ShieldCheck, Hospital, Truck, HeartHandshake, Lock, ArrowRight } from 'lucide-react';
+import { Activity, ShieldCheck, Hospital, Truck, HeartHandshake, Lock, ArrowRight, ArrowLeft } from 'lucide-react';
 import { DisclaimerBanner } from '../components/DisclaimerBanner';
 
 export const LoginPage: React.FC = () => {
   const { login, demoLogin } = useAuth();
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('demo123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showHospitalPicker, setShowHospitalPicker] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -37,20 +38,12 @@ export const LoginPage: React.FC = () => {
 
   const demoRoles = [
     {
-      key: 'harare',
+      key: 'hospital',
       title: 'Hospital Staff',
-      org: 'Harare Central Referral Teaching Hospital',
-      desc: 'Monitor facility stock, record receipts/issues, submit emergency requisitions.',
+      org: 'Choose your hospital',
+      desc: 'View facility stock, record receipts and issues, and submit urgent requests.',
       icon: Hospital,
-      badge: 'Harare Facility',
-    },
-    {
-      key: 'bulawayo',
-      title: 'Hospital Staff',
-      org: 'Bulawayo Metropolitan District Hospital',
-      desc: 'District level inventory monitoring, acute shortage tracking & oxygen reserves.',
-      icon: Hospital,
-      badge: 'Bulawayo Facility',
+      badge: '4 Facilities',
     },
     {
       key: 'zimpharma',
@@ -76,6 +69,13 @@ export const LoginPage: React.FC = () => {
       icon: ShieldCheck,
       badge: 'Full Access',
     },
+  ];
+
+  const demoHospitals = [
+    { key: 'harare', name: 'Harare Central Referral Teaching Hospital', location: 'Harare' },
+    { key: 'bulawayo', name: 'Bulawayo Metropolitan District Hospital', location: 'Bulawayo' },
+    { key: 'gweru', name: 'Gweru Provincial General Hospital', location: 'Midlands' },
+    { key: 'mutare', name: 'Mutare District Healthcare Centre', location: 'Manicaland' },
   ];
 
   return (
@@ -117,20 +117,57 @@ export const LoginPage: React.FC = () => {
           {/* Left Column: 1-Click Demonstration Accounts */}
           <div className="lg:col-span-7 space-y-4">
             <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-              <h2 className="text-lg font-bold text-slate-950">
-                Explore a sample role
-              </h2>
-              <p className="text-sm text-slate-600 mt-1">
-                No account is needed. Choose a role to open its demonstration workspace.
-              </p>
+              <div className="flex items-center gap-3">
+                {showHospitalPicker && (
+                  <button
+                    type="button"
+                    onClick={() => setShowHospitalPicker(false)}
+                    className="p-2 rounded-md text-slate-600 hover:bg-slate-100"
+                    aria-label="Back to roles"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                )}
+                <div>
+                  <h2 className="text-lg font-bold text-slate-950">
+                    {showHospitalPicker ? 'Choose your hospital' : 'Explore a sample role'}
+                  </h2>
+                  <p className="text-sm text-slate-600 mt-1">
+                    {showHospitalPicker
+                      ? 'Select a facility to open its demonstration workspace.'
+                      : 'No account is needed. Choose a role to open its demonstration workspace.'}
+                  </p>
+                </div>
+              </div>
 
               <div className="mt-4 space-y-3">
-                {demoRoles.map((role) => {
+                {showHospitalPicker ? demoHospitals.map((hospital) => (
+                  <button
+                    key={hospital.key}
+                    type="button"
+                    onClick={() => handleQuickDemo(hospital.key)}
+                    disabled={loading}
+                    className="w-full min-h-16 text-left p-3.5 rounded-lg border border-slate-300 hover:border-teal-700 hover:bg-white/90 transition-colors flex items-center justify-between group"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="p-2.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-teal-800 group-hover:text-white transition-colors">
+                        <Hospital className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                          {hospital.location}
+                        </span>
+                        <p className="text-sm font-semibold text-slate-800 mt-1">{hospital.name}</p>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-1 transition-all shrink-0" />
+                  </button>
+                )) : demoRoles.map((role) => {
                   const Icon = role.icon;
                   return (
                     <button
                       key={role.key}
-                      onClick={() => handleQuickDemo(role.key)}
+                      onClick={() => role.key === 'hospital' ? setShowHospitalPicker(true) : handleQuickDemo(role.key)}
                       disabled={loading}
                       className="w-full min-h-16 text-left p-3.5 rounded-lg border border-slate-300 hover:border-teal-700 hover:bg-white/90 transition-colors flex items-center justify-between group"
                     >
@@ -167,12 +204,12 @@ export const LoginPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Standard Login Form & Demo Credentials */}
+          {/* Right Column: Standard Sign-in Form */}
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
               <div className="flex items-center gap-2 mb-4">
                 <Lock className="w-5 h-5 text-teal-600" />
-                <h3 className="font-bold text-slate-950 text-base">Sign in with demo credentials</h3>
+                <h3 className="font-bold text-slate-950 text-base">Team sign-in</h3>
               </div>
 
               {error && (
@@ -190,7 +227,7 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => setUsername(e.target.value)}
                     required
                     className="w-full min-h-11 px-3 py-2 text-base rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-700"
-                    placeholder="e.g. admin or harare.staff"
+                    placeholder="Enter your username"
                   />
                 </div>
 
@@ -204,7 +241,7 @@ export const LoginPage: React.FC = () => {
                     className="w-full min-h-11 px-3 py-2 text-base rounded-md border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-700"
                     placeholder="••••••••"
                   />
-                  <p className="text-xs text-slate-600 mt-2">Shared demonstration password: <code className="bg-slate-100 px-1 py-0.5 rounded font-mono">demo123</code></p>
+                  <p className="text-xs text-slate-600 mt-2">Use your authorized account credentials.</p>
                 </div>
 
                 <button
@@ -216,16 +253,6 @@ export const LoginPage: React.FC = () => {
                 </button>
               </form>
 
-              <div className="mt-6 pt-4 border-t border-slate-100">
-                <p className="text-sm font-semibold text-slate-800 mb-2">Demo account usernames</p>
-                <div className="space-y-1.5 text-xs font-mono text-slate-700 bg-slate-50/75 p-3 rounded-md border border-slate-300">
-                  <div>• <span className="font-semibold text-slate-800">admin</span> / demo123 (Administrator)</div>
-                  <div>• <span className="font-semibold text-slate-800">harare.staff</span> / demo123 (Harare Hospital)</div>
-                  <div>• <span className="font-semibold text-slate-800">bulawayo.staff</span> / demo123 (Bulawayo Hospital)</div>
-                  <div>• <span className="font-semibold text-slate-800">zimpharma</span> / demo123 (Medical Supplier)</div>
-                  <div>• <span className="font-semibold text-slate-800">sponsor.resilience</span> / demo123 (Donor / Sponsor)</div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -243,3 +270,4 @@ export const LoginPage: React.FC = () => {
     </div>
   );
 };
+
