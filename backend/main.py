@@ -31,7 +31,8 @@ app = FastAPI(
         "Intelligent Medical Supply Coordination and Inventory Monitoring Platform. "
         "Demonstration Prototype for Zimbabwe Healthcare Supply Chain."
     ),
-    version="1.0.0"
+    version="1.0.0",
+    telemetry={"tracing": False, "metrics": False, "logs": False},
 )
 
 # Enable CORS for the separate local development servers.
