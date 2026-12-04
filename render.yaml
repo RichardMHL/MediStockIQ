@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: medistockiq-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MEDISTOCKIQ_SECRET_KEY
+        generateValue: true

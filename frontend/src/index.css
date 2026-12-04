@@ -1,0 +1,289 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #351b26;
+  background: #f3eeeb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+  --ink: #351b26;
+  --ink-muted: #65545a;
+  --accent: #762f49;
+  --accent-strong: #541d34;
+  --gold: #a9824c;
+  --line: rgba(91, 47, 62, 0.16);
+  --glass: rgba(255, 252, 250, 0.74);
+  --glass-strong: rgba(255, 253, 251, 0.9);
+  --control-radius: 7px;
+}
+
+html {
+  min-width: 320px;
+  background: #f3eeeb;
+}
+
+body {
+  @apply antialiased;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(237, 216, 220, 0.8), transparent 40rem),
+    radial-gradient(ellipse at 94% 18%, rgba(238, 226, 201, 0.46), transparent 34rem),
+    #f3eeeb;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border-radius: var(--control-radius) !important;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent-strong);
+}
+
+a:visited {
+  color: #875c66;
+}
+
+header.sticky {
+  background: rgba(252, 246, 244, 0.86) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 1px 0 rgba(91, 47, 62, 0.06) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+}
+
+aside.w-64 {
+  background: rgba(248, 240, 237, 0.84) !important;
+  color: var(--ink-muted) !important;
+  border-color: var(--line) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+}
+
+[class~="text-teal-800"],
+[class~="text-teal-900"],
+[class~="text-teal-700"] {
+  color: var(--accent) !important;
+}
+
+[class~="bg-teal-600"],
+[class~="bg-teal-700"],
+[class~="bg-teal-800"],
+[class~="bg-navy-900"],
+[class~="bg-navy-800"] {
+  background-color: var(--accent-strong) !important;
+  background-image: linear-gradient(145deg, #813852, #541d34);
+}
+
+[class~="hover:bg-teal-700"]:hover,
+[class~="hover:bg-teal-800"]:hover,
+[class~="hover:bg-navy-800"]:hover {
+  background-color: #48192e !important;
+  background-image: linear-gradient(145deg, #6c2b43, #48192e);
+}
+
+[class~="border-teal-700"],
+[class~="border-teal-600"],
+[class~="border-teal-800/20"] {
+  border-color: rgba(169, 130, 76, 0.56) !important;
+}
+
+[class~="text-slate-950"],
+[class~="text-slate-900"] {
+  color: #351b26 !important;
+}
+
+[class~="text-slate-800"] {
+  color: #452a34 !important;
+}
+
+[class~="text-slate-700"],
+[class~="text-slate-600"] {
+  color: #65545a !important;
+}
+
+[class~="text-slate-500"],
+[class~="text-slate-400"] {
+  color: #817176 !important;
+}
+
+[class~="border-slate-300"],
+[class~="border-slate-200"],
+[class~="border-slate-100"],
+[class~="border-slate-300/70"] {
+  border-color: rgba(91, 47, 62, 0.17) !important;
+}
+
+[class~="bg-slate-50"],
+[class~="bg-slate-100"] {
+  background-color: rgba(243, 235, 231, 0.88) !important;
+}
+
+header [class~="text-teal-800"],
+.login-shell [class~="text-teal-800"] {
+  color: var(--gold) !important;
+}
+
+header [class~="border-teal-800/20"],
+.login-shell [class~="border-teal-800/20"] {
+  border-color: rgba(169, 130, 76, 0.62) !important;
+}
+
+main div.bg-white,
+main section.bg-white {
+  background: var(--glass) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 8px 28px rgba(77, 37, 52, 0.06) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+}
+
+main div.bg-white div.bg-white {
+  background: rgba(255, 251, 249, 0.56) !important;
+  box-shadow: none !important;
+}
+
+main div.rounded-2xl,
+main section.rounded-2xl {
+  border-radius: 12px !important;
+}
+
+main div.rounded-xl,
+main section.rounded-xl {
+  border-radius: 9px !important;
+}
+
+input,
+select,
+textarea {
+  min-height: 44px;
+  border-radius: var(--control-radius);
+  color: var(--ink);
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #82716e;
+  opacity: 1;
+}
+
+.login-shell {
+  background-color: #f3eeeb;
+  background-image:
+    linear-gradient(135deg, rgba(246, 235, 232, 0.74), rgba(243, 238, 235, 0.58)),
+    url("/medical-pills-background.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.legal-copy h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.55rem;
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.legal-copy p,
+.legal-copy li {
+  color: #5d4a50;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.legal-copy ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(239, 230, 226, 0.72);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1a98a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #95775b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  aside.w-64 {
+    width: 56px;
+    flex-basis: 56px;
+  }
+
+  aside.w-64 > div:first-child,
+  aside.w-64 > div:last-child {
+    display: none;
+  }
+
+  aside.w-64 nav {
+    padding-right: 4px;
+    padding-left: 4px;
+  }
+
+  aside.w-64 nav button {
+    min-height: 48px;
+    justify-content: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  aside.w-64 nav button > span {
+    display: none;
+  }
+}
