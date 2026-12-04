@@ -235,3 +235,18 @@ export interface TransferRecommendation {
   suggested_transfer_quantity: number;
   recommendation_reason: string;
 }
+
+export interface HospitalTransfer {
+  id: number; transfer_number: string; source_hospital_id: number; source_hospital_name: string;
+  destination_hospital_id: number; destination_hospital_name: string; product_id: number;
+  product_name: string; unit_of_measure: string; quantity: number; priority: string; status: string;
+  notes?: string | null; latitude?: number | null; longitude?: number | null;
+  location_updated_at?: string | null; created_at: string;
+}
+
+export interface NetworkShortage {
+  hospital_id: number; hospital_name: string; product_id: number; product_name: string;
+  category: string; unit_of_measure: string; stock: number; threshold: number; severity: string;
+}
+
+export interface HospitalCashDonation { id:number;reference_number:string;hospital_id:number;hospital_name:string;donor_name:string;amount_usd:number;notes?:string|null;status:string;created_at:string; }

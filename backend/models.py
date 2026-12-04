@@ -261,6 +261,44 @@ class Alert(Base):
     product = relationship("Product")
 
 
+class HospitalTransfer(Base):
+    __tablename__ = "hospital_transfers"
+
+    id = Column(Integer, primary_key=True, index=True)
+    transfer_number = Column(String(50), unique=True, index=True, nullable=False)
+    source_hospital_id = Column(Integer, ForeignKey("hospitals.id"), nullable=False)
+    destination_hospital_id = Column(Integer, ForeignKey("hospitals.id"), nullable=False)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
+    quantity = Column(Integer, nullable=False)
+    estimated_value_usd = Column(Float, default=0.0, nullable=False)
+    priority = Column(String(30), default="Urgent", nullable=False)
+    status = Column(String(30), default="Requested", nullable=False)
+    notes = Column(Text, nullable=True)
+    dispatch_latitude = Column(Float, nullable=True)
+    dispatch_longitude = Column(Float, nullable=True)
+    location_updated_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.datetime.utcnow, onupdate=datetime.datetime.utcnow)
+
+    source_hospital = relationship("Hospital", foreign_keys=[source_hospital_id])
+    destination_hospital = relationship("Hospital", foreign_keys=[destination_hospital_id])
+    product = relationship("Product")
+
+
+class HospitalCashDonation(Base):
+    __tablename__ = "hospital_cash_donations"
+
+    id = Column(Integer, primary_key=True, index=True)
+    reference_number = Column(String(50), unique=True, index=True, nullable=False)
+    hospital_id = Column(Integer, ForeignKey("hospitals.id"), nullable=False)
+    donor_name = Column(String(150), nullable=False)
+    amount_usd = Column(Float, nullable=False)
+    notes = Column(Text, nullable=True)
+    status = Column(String(30), default="Pledged", nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    hospital = relationship("Hospital")
+
+
 class ActivityLog(Base):
     __tablename__ = "activity_logs"
 

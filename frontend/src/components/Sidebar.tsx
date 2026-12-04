@@ -2,7 +2,7 @@ import React from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
   LayoutDashboard, Package, AlertOctagon, Clock, ShoppingBag,
-  Truck, HeartHandshake, BarChart3, History, Settings
+  Truck, HeartHandshake, BarChart3, History, Settings, Network
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -32,6 +32,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) =
       label: 'Shortage Alerts',
       icon: AlertOctagon,
       roles: ['admin', 'hospital_staff'],
+    },
+    {
+      id: 'network',
+      label: 'Hospital Network',
+      icon: Network,
+      roles: ['admin', 'hospital_staff', 'sponsor'],
     },
     {
       id: 'expiry',

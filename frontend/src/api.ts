@@ -1,7 +1,7 @@
 import {
   User, Hospital, Supplier, Sponsor, Product, InventoryItem,
   StockMovement, SupplyRequest, Alert, ActivityLog, SystemSetting,
-  DashboardStats, TransferRecommendation
+  DashboardStats, TransferRecommendation, HospitalTransfer, NetworkShortage, HospitalCashDonation
 } from './types';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '')
@@ -35,6 +35,24 @@ async function handleResponse<T>(res: Response): Promise<T> {
 }
 
 export const api = {
+  async getNetworkShortages(): Promise<NetworkShortage[]> {
+    return handleResponse(await fetch(`${API_BASE}/api/hospital-network/shortages`, { headers: getHeaders() }));
+  },
+  async getHospitalTransfers(): Promise<HospitalTransfer[]> {
+    return handleResponse(await fetch(`${API_BASE}/api/hospital-network/transfers`, { headers: getHeaders() }));
+  },
+  async getCashDonations(): Promise<HospitalCashDonation[]> {
+    return handleResponse(await fetch(`${API_BASE}/api/hospital-network/cash-donations`, { headers: getHeaders() }));
+  },
+  async createCashDonation(data:{hospital_id:number;donor_name:string;amount_usd:number;notes:string}):Promise<HospitalCashDonation> {
+    return handleResponse(await fetch(`${API_BASE}/api/hospital-network/cash-donations`,{method:'POST',headers:getHeaders(),body:JSON.stringify(data)}));
+  },
+  async createHospitalTransfer(data: {source_hospital_id:number;destination_hospital_id:number;product_id:number;quantity:number;priority:string;notes:string}): Promise<HospitalTransfer> {
+    return handleResponse(await fetch(`${API_BASE}/api/hospital-network/transfers`, {method:'POST',headers:getHeaders(),body:JSON.stringify(data)}));
+  },
+  async updateHospitalTransfer(id:number,data: {status?:string;latitude?:number;longitude?:number}): Promise<HospitalTransfer> {
+    return handleResponse(await fetch(`${API_BASE}/api/hospital-network/transfers/${id}`, {method:'PATCH',headers:getHeaders(),body:JSON.stringify(data)}));
+  },
   // --- Auth ---
   async login(username: string, password: string): Promise<{ access_token: string; user: User }> {
     const res = await fetch(`${API_BASE}/api/auth/login`, {

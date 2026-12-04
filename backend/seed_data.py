@@ -4,7 +4,7 @@ from .database import engine, Base, SessionLocal
 from .models import (
     User, Hospital, Supplier, Sponsor, Product, Inventory, InventoryBatch,
     StockMovement, SupplyRequest, SupplyRequestItem, SupplierResponse,
-    SponsorCommitment, Alert, ActivityLog, SystemSetting
+    SponsorCommitment, Alert, ActivityLog, SystemSetting, HospitalTransfer, HospitalCashDonation
 )
 from .auth import hash_password
 from .analytics_engine import calculate_inventory_levels, recalculate_all_inventory_alerts, recalculate_supply_gap_alerts

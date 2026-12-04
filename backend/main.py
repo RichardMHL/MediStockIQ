@@ -9,7 +9,7 @@ from .database import engine, Base, SessionLocal
 from .seed_data import seed_database
 from .routers import (
     auth, hospitals, products, inventory, alerts,
-    requests, suppliers, sponsors, analytics, logs, settings, export
+    requests, suppliers, sponsors, analytics, logs, settings, export, transfers
 )
 
 SERVE_FRONTEND = os.getenv("SERVE_FRONTEND", "").lower() == "true"
@@ -58,6 +58,7 @@ app.include_router(analytics.router)
 app.include_router(logs.router)
 app.include_router(settings.router)
 app.include_router(export.router)
+app.include_router(transfers.router)
 
 @app.get("/")
 def root():

@@ -15,6 +15,7 @@ import { AnalyticsReportsPage } from './pages/AnalyticsReportsPage';
 import { ActivityHistoryPage } from './pages/ActivityHistoryPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { LegalPage } from './pages/LegalPage';
+import { HospitalNetworkPage } from './pages/HospitalNetworkPage';
 
 const AppContent: React.FC = () => {
   const { user, isLoading } = useAuth();
@@ -76,6 +77,8 @@ const AppContent: React.FC = () => {
               onInitiateRequestForProduct={(prodId, qty) => handleInitiateRequest(prodId, qty)}
             />
           )}
+
+          {currentTab === 'network' && <HospitalNetworkPage />}
 
           {currentTab === 'expiry' && <ExpiryMonitoringPage />}
 
